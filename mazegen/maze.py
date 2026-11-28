@@ -6,7 +6,7 @@
 #  By: Taro,Sun                                  +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 11:59:14 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/28 17:32:55 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/11/28 23:28:06 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -37,8 +37,8 @@ class Maze:
 
     def __init__(self, data: dict[str, typing.Any]) -> None:
         self.config: dict = data
-        self.height: int = data["HEIGHT"]
-        self.width: int = data["WIDTH"]
+        self.height: int = data["height"]
+        self.width: int = data["width"]
         self.grid: list[list[Maze.Cell]] = [
             [Maze.Cell(r, c) for c in range(self.width)]
             for r in range(self.height)
@@ -68,6 +68,7 @@ class Maze:
             (cell, direction)
             for cell, direction in self.get_neighbors(row, col)
             if not cur.walls[direction]
+            if not cur.is_it42
         ]
 
     def reset_visited(self) -> None:
