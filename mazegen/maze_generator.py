@@ -6,11 +6,12 @@
 #  By: Taro,Sun                                  +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 16:51:01 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/28 20:26:10 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/11/28 22:00:07 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
 from .maze import Maze
+from .huntandkill import huntandkill
 import typing
 
 
@@ -48,7 +49,6 @@ class MazeGenerator:
         if algo_name not in self.algo_list:
             raise ValueError(f"Unknown algorithm: {algo_name}")
         else:
-            pass
-            # 2. รันอัลกอริทึมสร้างเขาวงกต (เช่น DFS / Prim)
-            # โดยเรียก self.maze.get_neighbors(...) และ self.maze.remove_wall(...)
+            if algo_name == "huntandkill":
+                huntandkill(self.maze)
         return self.maze
