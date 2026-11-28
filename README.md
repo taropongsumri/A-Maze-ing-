@@ -1,3 +1,5 @@
+*This project has been created as part of the 42 curriculum by ponsumri, nsomjaip*
+
 # File Structer 
     .
     ├── .gitignore                   # [REQUIRED - III.3] Exclude Python artifacts (__pycache__, .mypy_cache, venv).
@@ -30,5 +32,24 @@
             [RECOMMENDED] = encouraged, not graded. [OUR DESIGN] = our chosen file structure.
             [NOT IN SUBJECT] = optional / not asked.
 
-    Flow: config.txt -> config_parser.py (Config dataclass) -> maze_generator.py (cells/walls)
-          -> solver.py (shortest path) -> formatter.py (output file) -> display/ascii_display.py.
+    Flow: config.txt -> utils/config_parser.py (typed params) -> mazegen/maze_generator.py (cells/walls)
+          -> sort/bfs_sort.py (BFS shortest path) -> formatter.py (output file) -> display/ascii_display.py.
+
+    Note: mazegen/ is for generating/holding the maze only. The solving algorithm lives in sort/.
+
+
+# Resource 
+[DFS vs. BFS Visualiztion](https://medium.com/@batu.senturk/foundational-algorithms-in-computer-science-dfs-vs-bfs-d723458eda44)
+
+
+
+# Description
+
+# AI USAGE
+
+# Sorting Algorithm
+    - BFS
+        - How it's work ?  
+            - BFS explores the maze layer by layer. The first time it reaches EXIT, that route is guaranteed to be the shortest.
+
+            - It does not “pick a path and go back if wrong”. It keeps many possible paths waiting in the queue at the same time.
