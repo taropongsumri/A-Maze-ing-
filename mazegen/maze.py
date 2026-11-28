@@ -6,7 +6,7 @@
 #  By: Taro,Sun                                  +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 11:59:14 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/28 15:31:31 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/11/28 16:24:20 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -14,9 +14,18 @@ import typing
 
 
 class Maze:
+    OPPOSITE: dict[str, str] = {
+        "top": "bottom",
+        "bottom": "top",
+        "left": "right",
+        "right": "left"
+    }
+
     class Cell:
 
-        def __init__(self):
+        def __init__(self, row: int, col: int) -> None:
+            self.row = row
+            self.col = col
             self.walls: dict[str, bool] = {
                 "top": True,
                 "bottom": True,
@@ -25,37 +34,42 @@ class Maze:
             }
             self.visited = False
 
-    def __init__(self, data: dict[str, typing.Any] | None = None) -> None:
-
-        self.grid: list[list[Maze.Cell]] = []
-        self.config = data
-        for i in range(self.config["HEIGHT"]):
-            row: list[Maze.Cell] = []
-            for j in range(self.config["WIDTH"]):
-                row.append(Maze.Cell())
-            self.grid.append(row)
+    def __init__(self, data: dict[str, typing.Any]) -> None:
+        self.config: dict = data
+        self.height: int = data["HEIGHT"]
+        self.width: int = data["WIDTH"]
+        self.grid: list[list[Maze.Cell]] = [
+            [Maze.Cell(r, c) for c in range(self.width)]
+            for r in range(self.height)
+        ]
 
     def remove_wall(self, cur: Cell, next_cell: Cell, direction: str) -> None:
+        cur.walls[direction] = False
+        next_cell.walls[self.OPPOSITE[direction]] = False
 
-        if not self.is_valid_removal(cur, next_cell, direction):
-            return
-        else:
-            cur.walls[direction] = False
+    def get_neighbors(self, row: int, col: int) -> list[tuple[Cell, str]]:
 
-            opposite: dict[str, str] = {
-                "top": "bottom",
-                "bottom": "top",
-                "left": "right",
-                "right": "left"
-            }
+        neighbors: list[tuple[Maze.Cell, str]] = []
+        if row > 0:
+            neighbors.append((self.grid[row - 1][col], "top"))
+        if row < self.height - 1:
+            neighbors.append((self.grid[row + 1][col], "bottom"))
+        if col > 0:
+            neighbors.append((self.grid[row][col - 1], "left"))
+        if col < self.width - 1:
+            neighbors.append((self.grid[row][col + 1], "right"))
+        return neighbors
 
-            next_cell.walls[opposite[direction]] = False
+    def get_open_neighbors(self, row: int, col: int) -> list[tuple[Cell, str]]:
 
-    def get_neighbors(self, row: int, col: int):
-        pass
-
-    def get_open_neighbors(self, row: int, col: int):
-        pass
+        cur = self.grid[row][col]
+        return [
+            (cell, direction)
+            for cell, direction in self.get_neighbors(row, col)
+            if not cur.walls[direction]
+        ]
 
     def reset_visited(self) -> None:
-        pass
+        for row in self.grid:
+            for cell in row:
+                cell.visited = False
