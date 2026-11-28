@@ -6,7 +6,7 @@
 #  By: Taro,Sun                                  +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 11:59:14 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/28 16:24:20 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/11/28 17:32:55 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -33,6 +33,7 @@ class Maze:
                 "right": True
             }
             self.visited = False
+            self.is_it42: bool = False
 
     def __init__(self, data: dict[str, typing.Any]) -> None:
         self.config: dict = data
