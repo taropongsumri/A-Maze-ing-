@@ -6,7 +6,7 @@
 #  By: Taro,Sun                                  +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 11:59:14 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/28 15:17:04 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/11/28 15:31:31 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -50,3 +50,12 @@ class Maze:
             }
 
             next_cell.walls[opposite[direction]] = False
+
+    def get_neighbors(self, row: int, col: int):
+        pass
+
+    def get_open_neighbors(self, row: int, col: int):
+        pass
+
+    def reset_visited(self) -> None:
+        pass
