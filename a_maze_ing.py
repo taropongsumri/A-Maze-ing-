@@ -1,10 +1,9 @@
 import sys
 
-from mazegen.config_parser import parse_lines
+from utils.config_parser import build_config, parse_lines
 
 
 def main() -> None:
-    """Run the generator with the config file given on the command line."""
     if len(sys.argv) != 2:
         print("Usage: python3 a_maze_ing.py config.txt")
         return
@@ -13,11 +12,20 @@ def main() -> None:
     if content is None:
         return
 
-    print(f"parse_lines(content)")
+    maze_detail = parse_lines(content)
+    if maze_detail is None:
+        return
+
+    params = build_config(maze_detail)
+    if params is None:
+        return
+
+    print(params)
+    # generator = MazeGenerator(**params)
+    # maze = generator.generate()
 
 
 def openfile(path: str) -> str | None:
-    """Return file content, or None if the file cannot be read."""
     try:
         with open(path, "r", encoding="utf-8") as handle:
             return handle.read()

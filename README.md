@@ -32,13 +32,3 @@
 
     Flow: config.txt -> config_parser.py (Config dataclass) -> maze_generator.py (cells/walls)
           -> solver.py (shortest path) -> formatter.py (output file) -> display/ascii_display.py.
-
-
-
-# Resource
-- [PEP 257](https://peps.python.org/pep-0257/)
-
-
-# PEP 257
-- PEP 257 is the Python Enhancement Proposal titled "Docstring Conventions". 
-- It is the standard set of rules for writing docstrings — the string literal that documents a module, class, function, or method.
