@@ -6,7 +6,7 @@
 #  By: Taro,Sun                                  +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 21:50:52 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/29 10:24:53 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/11/29 16:45:51 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -68,3 +68,6 @@ def huntandkill(maze: Maze, rng: random.Random | None = None) -> None:
             else:
                 break
         cur = hunt(maze, rng)
+
+    if not maze.config["perfect"]:
+        

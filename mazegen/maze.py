@@ -6,7 +6,7 @@
 #  By: Taro,Sun                                  +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 11:59:14 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/28 23:28:06 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/11/29 15:51:20 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -70,7 +70,7 @@ class Maze:
             (cell, direction)
             for cell, direction in self.get_neighbors(row, col)
             if not cur.walls[direction]
-            if not cur.is_it42
+            if not cell.is_it42
         ]
 
     def reset_visited(self) -> None:
