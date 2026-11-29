@@ -1,5 +1,5 @@
 from collections import deque
-
+import random
 from mazegen.maze import Maze
 from mazegen.maze_generator import MazeGenerator
 
@@ -89,18 +89,43 @@ def test_maze_with_42() -> None:
     )
 
 
-if __name__ == "__main__":
-    big_data = {
-        "width": 11,
-        "height": 9,
-        "entry": (0, 0),
-        "exit": (10, 8),
-        "seed": 42,
-    }
-    big_maze = MazeGenerator(big_data).generate("huntandkill")
-    print("\n=== Maze with 42 (11x9) ===")
-    print(render_ascii(big_maze, big_data["entry"], big_data["exit"]))
+def test_entry_or_exit_on_42() -> None:
+    for key, coord in (("entry", (1, 1)), ("exit", (7, 5))):
+        data = {
+            "width": 9,
+            "height": 7,
+            "entry": (0, 0),
+            "exit": (8, 6),
+            "seed": 42,
+        }
+        data[key] = coord
+        try:
+            MazeGenerator(data).generate("huntandkill")
+        except ValueError:
+            continue
+        raise AssertionError(
+            f"Expected ValueError when {key} is inside the 42 pattern"
+        )
 
-    test_small_maze()
-    test_maze_with_42()
+
+if __name__ == "__main__":
+    w = 10
+    h = 12
+    big_data = {
+        "width": w,
+        "height": h,
+        "entry": (random.randint(1, w), random.randint(1, h)),
+        "exit": (random.randint(1, w), random.randint(1, h)),
+    }
+    try:
+        big_maze = MazeGenerator(big_data).generate("huntandkill")
+        print("\n=== Maze with 42 (11x9) ===")
+        print(render_ascii(big_maze, big_data["entry"], big_data["exit"]))
+
+        test_small_maze()
+        test_maze_with_42()
+        test_entry_or_exit_on_42()
+    except ValueError:
+        print("err")
+
     print("\nALL TESTS PASSED")

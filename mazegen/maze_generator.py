@@ -6,7 +6,7 @@
 #  By: Taro,Sun                                  +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 16:51:01 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/29 10:34:06 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/11/29 10:54:34 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -42,7 +42,7 @@ class MazeGenerator:
         entry = tuple(self.data["entry"]) if "entry" in self.data else None
         exit_pos = tuple(self.data["exit"]) if "exit" in self.data else None
         if entry in pattern_coords or exit_pos in pattern_coords:
-            return
+            raise ValueError("Entry or exit cannot be inside the 42 pattern")
         for row, col in self.PATTERN_42:
             self.maze.grid[row + start_r][col + start_c].is_it42 = True
 
