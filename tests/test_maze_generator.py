@@ -1,5 +1,6 @@
 from collections import deque
-import random
+from typing import Any
+
 from mazegen.maze import Maze
 from mazegen.maze_generator import MazeGenerator
 
@@ -55,6 +56,80 @@ def is_connected(maze: Maze, start: tuple[int, int]) -> bool:
     return len(seen) == expected
 
 
+def count_open_edges(maze: Maze) -> int:
+    edges = 0
+    for row in range(maze.height):
+        for col in range(maze.width):
+            cell = maze.grid[row][col]
+            if col + 1 < maze.width and not cell.walls["right"]:
+                edges += 1
+            if row + 1 < maze.height and not cell.walls["bottom"]:
+                edges += 1
+    return edges
+
+
+def has_3x3_open_area(maze: Maze) -> bool:
+    for top in range(maze.height - 2):
+        for left in range(maze.width - 2):
+            if all(
+                (
+                    col == left + 2
+                    or not maze.grid[row][col].walls["right"]
+                )
+                and (
+                    row == top + 2
+                    or not maze.grid[row][col].walls["bottom"]
+                )
+                for row in range(top, top + 3)
+                for col in range(left, left + 3)
+            ):
+                return True
+    return False
+
+
+def test_imperfect_maze_has_loops_and_no_3x3() -> None:
+    for width, height in ((9, 7), (11, 9), (20, 15), (33, 21)):
+        for seed in (0, 1, 42):
+            data: dict[str, Any] = {
+                "width": width,
+                "height": height,
+                "entry": (0, 0),
+                "exit": (width - 1, height - 1),
+                "seed": seed,
+                "perfect": False,
+            }
+            maze = MazeGenerator(data).generate("huntandkill")
+            cells = sum(
+                1 for row in maze.grid for cell in row if not cell.is_it42
+            )
+            assert count_open_edges(maze) > cells - 1
+            assert not has_3x3_open_area(maze)
+            assert is_connected(maze, data["entry"])
+            assert all(
+                all(cell.walls.values())
+                for row in maze.grid
+                for cell in row
+                if cell.is_it42
+            )
+
+
+def test_perfect_maze_has_no_loops() -> None:
+    data: dict[str, Any] = {
+        "width": 20,
+        "height": 15,
+        "entry": (0, 0),
+        "exit": (19, 14),
+        "seed": 42,
+        "perfect": True,
+    }
+    maze = MazeGenerator(data).generate("huntandkill")
+    cells = sum(
+        1 for row in maze.grid for cell in row if not cell.is_it42
+    )
+    assert count_open_edges(maze) == cells - 1
+    assert not has_3x3_open_area(maze)
+
+
 def test_small_maze() -> None:
     data = {
         "width": 5,
@@ -71,7 +146,7 @@ def test_small_maze() -> None:
 
 
 def test_maze_with_42() -> None:
-    data = {
+    data: dict[str, Any] = {
         "width": 11,
         "height": 9,
         "entry": (0, 0),
@@ -91,7 +166,7 @@ def test_maze_with_42() -> None:
 
 def test_entry_or_exit_on_42() -> None:
     for key, coord in (("entry", (1, 1)), ("exit", (7, 5))):
-        data = {
+        data: dict[str, Any] = {
             "width": 9,
             "height": 7,
             "entry": (0, 0),
@@ -109,13 +184,15 @@ def test_entry_or_exit_on_42() -> None:
 
 
 if __name__ == "__main__":
-    w = 10
-    h = 12
-    big_data = {
+    w = 20
+    h = 15
+    big_data: dict[str, Any] = {
         "width": w,
         "height": h,
-        "entry": (random.randint(1, w), random.randint(1, h)),
-        "exit": (random.randint(1, w), random.randint(1, h)),
+        "entry": (0, 0),
+        "exit": (w - 1, h - 1),
+        "seed": 42,
+        "perfect": False,
     }
     try:
         big_maze = MazeGenerator(big_data).generate("huntandkill")
