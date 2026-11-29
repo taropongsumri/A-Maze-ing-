@@ -36,9 +36,11 @@ class Maze:
             self.is_it42: bool = False
 
     def __init__(self, data: dict[str, typing.Any]) -> None:
-        self.config: dict = data
+        self.config: dict[str, typing.Any] = data
         self.height: int = data["height"]
         self.width: int = data["width"]
+        if self.height <= 0 or self.width <= 0:
+            raise ValueError("Maze height and width must be positive")
         self.grid: list[list[Maze.Cell]] = [
             [Maze.Cell(r, c) for c in range(self.width)]
             for r in range(self.height)

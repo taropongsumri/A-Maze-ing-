@@ -6,10 +6,6 @@
 #  By: Taro,Sun                                  +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 21:51:31 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/28 21:52:35 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/11/29 10:29:15 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
-
-from .maze_generator import MazeGenerator
-
-__all__ = ["MazeGenerator"]

@@ -6,13 +6,15 @@
 #  By: Taro,Sun                                  +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 16:51:01 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/29 09:54:12 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/11/29 10:34:06 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
-from .maze import Maze
-from .huntandkill import huntandkill
+import random
 import typing
+
+from .huntandkill import huntandkill
+from .maze import Maze
 
 
 class MazeGenerator:
@@ -27,29 +29,33 @@ class MazeGenerator:
             (4, 2), (4, 4), (4, 5), (4, 6),
         ]
         self.algo_list: list[str] = ["huntandkill"]
-        
 
     def check_size(self) -> bool:
-        if self.maze.height < 7 or self.maze.width < 9:
-            return False
-        else:
-            return True
+        return self.maze.height >= 7 and self.maze.width >= 9
+
+    def place_42(self) -> None:
+        start_r = (self.maze.height - 5) // 2
+        start_c = (self.maze.width - 7) // 2
+        pattern_coords = {
+            (col + start_c, row + start_r) for row, col in self.PATTERN_42
+        }
+        entry = tuple(self.data["entry"]) if "entry" in self.data else None
+        exit_pos = tuple(self.data["exit"]) if "exit" in self.data else None
+        if entry in pattern_coords or exit_pos in pattern_coords:
+            return
+        for row, col in self.PATTERN_42:
+            self.maze.grid[row + start_r][col + start_c].is_it42 = True
 
     def generate(self, algo_name: str) -> Maze:
-        if self.check_size():
-            # ต้องทำเพราะ ถ้าไม่มี จะfloat แทน int
-            start_r = (self.maze.height - 5) // 2
-            # ต้องทำเพราะ ถ้าไม่มี จะfloat แทน int
-            start_c = (self.maze.width - 7) // 2
-            for row, col in self.PATTERN_42:
-                self.maze.grid[row + start_r][col + start_c].is_it42 = True
-                # วาง block โดยเอาpattern มา + จุดเริ่มต้น
-                # (เป็นจุดcenter ที่เราหาไว้แล้ว)
-        else:
-            return
         if algo_name not in self.algo_list:
             raise ValueError(f"Unknown algorithm: {algo_name}")
-        else:
-            if algo_name == "huntandkill":
-                huntandkill(self.maze)
+        if not self.check_size():
+            raise ValueError("Size is small: Minimum = 9 * 7")
+
+        self.maze = Maze(self.data)
+        self.place_42()
+        rng = random.Random(self.data.get("seed"))
+
+        if algo_name == "huntandkill":
+            huntandkill(self.maze, rng)
         return self.maze
