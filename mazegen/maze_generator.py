@@ -6,7 +6,7 @@
 #  By: Taro,Sun                                  +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 16:51:01 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/28 22:00:07 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/11/29 09:54:12 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -26,7 +26,8 @@ class MazeGenerator:
             (3, 2), (3, 4),
             (4, 2), (4, 4), (4, 5), (4, 6),
         ]
-        self.algo_list: list[str] = []
+        self.algo_list: list[str] = ["huntandkill"]
+        
 
     def check_size(self) -> bool:
         if self.maze.height < 7 or self.maze.width < 9:

@@ -6,7 +6,7 @@
 #  By: Taro,Sun                                  +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 21:50:52 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/29 09:41:35 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/11/29 09:52:39 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -36,13 +36,9 @@ def hunt(maze: Maze) -> Maze.Cell | None:
 
 def huntandkill(maze: Maze) -> None:
     x1, y1 = maze.config["entry"]
-    start: Maze.Cell = maze.grid[x1][y1]
-    x2, y2 = maze.config["exit"]
-    end: Maze.Cell = maze.grid[x2][y2]
-    if start.is_it42 or end.is_it42:
-        return
+    start: Maze.Cell = maze.grid[y1][x1]
 
-    cur = start
+    cur: Maze.Cell | None = start
     while cur:
         while True:
             cur.visited = True
