@@ -87,6 +87,28 @@ def has_3x3_open_area(maze: Maze) -> bool:
     return False
 
 
+def has_open_room(maze: Maze) -> bool:
+    for top in range(maze.height):
+        for left in range(maze.width):
+            for height, width in ((2, 3), (3, 2)):
+                if top + height > maze.height or left + width > maze.width:
+                    continue
+                if all(
+                    (
+                        col == left + width - 1
+                        or not maze.grid[row][col].walls["right"]
+                    )
+                    and (
+                        row == top + height - 1
+                        or not maze.grid[row][col].walls["bottom"]
+                    )
+                    for row in range(top, top + height)
+                    for col in range(left, left + width)
+                ):
+                    return True
+    return False
+
+
 def test_imperfect_maze_has_loops_and_no_3x3() -> None:
     for width, height in ((9, 7), (11, 9), (20, 15), (33, 21)):
         for seed in (0, 1, 42):
@@ -104,6 +126,7 @@ def test_imperfect_maze_has_loops_and_no_3x3() -> None:
             )
             assert count_open_edges(maze) > cells - 1
             assert not has_3x3_open_area(maze)
+            assert has_open_room(maze)
             assert is_connected(maze, data["entry"])
             assert all(
                 all(cell.walls.values())
