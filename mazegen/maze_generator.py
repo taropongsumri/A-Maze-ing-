@@ -3,10 +3,10 @@
 #                                                      :::      ::::::::    #
 #  maze_generator.py                                 :+:      :+:    :+:    #
 #                                                  +:+ +:+         +:+      #
-#  By: Taro,Sun                                  +#+  +:+       +#+         #
+#  By: nsomjaip <nsomjaip@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 16:51:01 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/29 10:54:34 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/12/02 17:09:58 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -20,7 +20,6 @@ from .maze import Maze
 class MazeGenerator:
     def __init__(self, data: dict[str, typing.Any]) -> None:
         self.data = data
-        self.maze = Maze(data)
         self.PATTERN_42 = [
             (0, 0), (0, 4), (0, 5), (0, 6),
             (1, 0), (1, 6),
@@ -29,6 +28,7 @@ class MazeGenerator:
             (4, 2), (4, 4), (4, 5), (4, 6),
         ]
         self.algo_list: list[str] = ["huntandkill"]
+        self.maze = Maze(self.data)
 
     def check_size(self) -> bool:
         return self.maze.height >= 7 and self.maze.width >= 9
@@ -52,10 +52,23 @@ class MazeGenerator:
         if not self.check_size():
             raise ValueError("Size is small: Minimum = 9 * 7")
 
-        self.maze = Maze(self.data)
         self.place_42()
         rng = random.Random(self.data.get("seed"))
 
         if algo_name == "huntandkill":
             huntandkill(self.maze, rng)
         return self.maze
+
+    def find_deadend(self) -> list[Maze.Cell]:
+        deadend_cell: list[Maze.Cell] = []
+        for row in self.maze.grid:
+            for cell in row:
+                if sum(cell.walls.values()) == 3 and not cell.is_it42:
+                    deadend_cell.append(cell)
+
+    def bomb_deadend(self) -> None:
+        deadend = self.find_deadend()
+        for cell in deadend:
+            if sum(cell.walls.values()) == 3:
+                for dead_cell, direction in self.maze.get_not_open_neighbors(cell.row, cell.col):
+                    self.maze.remove_wall(cell, dead_cell, direction)

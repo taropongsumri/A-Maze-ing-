@@ -3,10 +3,10 @@
 #                                                      :::      ::::::::    #
 #  huntandkill.py                                    :+:      :+:    :+:    #
 #                                                  +:+ +:+         +:+      #
-#  By: Taro,Sun                                  +#+  +:+       +#+         #
+#  By: nsomjaip <nsomjaip@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 21:50:52 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/29 17:58:08 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/12/02 17:08:35 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -64,7 +64,3 @@ def huntandkill(maze: Maze, rng: random.Random | None = None) -> None:
             else:
                 break
         cur = hunt(maze, rng)
-
-    perfect = maze.config.get("perfect", True)
-    if not perfect:
-        pass

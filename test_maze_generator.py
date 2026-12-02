@@ -207,8 +207,8 @@ def test_entry_or_exit_on_42() -> None:
 
 
 if __name__ == "__main__":
-    w = 20
-    h = 15
+    w = 30
+    h = 30
     big_data: dict[str, Any] = {
         "width": w,
         "height": h,

@@ -3,10 +3,10 @@
 #                                                      :::      ::::::::    #
 #  maze.py                                           :+:      :+:    :+:    #
 #                                                  +:+ +:+         +:+      #
-#  By: Taro,Sun                                  +#+  +:+       +#+         #
+#  By: nsomjaip <nsomjaip@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 11:59:14 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/11/29 15:51:20 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/12/02 17:21:35 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -70,6 +70,18 @@ class Maze:
             (cell, direction)
             for cell, direction in self.get_neighbors(row, col)
             if not cur.walls[direction]
+            if not cell.is_it42
+        ]
+
+    def get_not_open_neighbors(self,
+                               row: int,
+                               col: int) -> list[tuple[Cell, str]]:
+
+        cur = self.grid[row][col]
+        return [
+            (cell, direction)
+            for cell, direction in self.get_neighbors(row, col)
+            if cur.walls[direction]
             if not cell.is_it42
         ]
 
