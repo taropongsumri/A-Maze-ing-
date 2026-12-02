@@ -6,7 +6,7 @@
 #  By: nsomjaip <nsomjaip@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 16:51:01 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/12/02 17:09:58 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/12/02 22:43:00 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -57,6 +57,9 @@ class MazeGenerator:
 
         if algo_name == "huntandkill":
             huntandkill(self.maze, rng)
+        if not self.maze.config.get("perfect"):
+            self.bomb_deadend()
+        self.maze.reset_visited()
         return self.maze
 
     def find_deadend(self) -> list[Maze.Cell]:
