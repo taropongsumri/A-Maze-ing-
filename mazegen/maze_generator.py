@@ -6,7 +6,7 @@
 #  By: nsomjaip <nsomjaip@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 16:51:01 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/12/02 22:43:00 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/12/02 23:53:42 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -54,6 +54,8 @@ class MazeGenerator:
 
         self.place_42()
         rng = random.Random(self.data.get("seed"))
+        if rng is None:
+            rng = random.Random()
 
         if algo_name == "huntandkill":
             huntandkill(self.maze, rng)
@@ -68,10 +70,15 @@ class MazeGenerator:
             for cell in row:
                 if sum(cell.walls.values()) == 3 and not cell.is_it42:
                     deadend_cell.append(cell)
+        return deadend_cell
 
-    def bomb_deadend(self) -> None:
+    def bomb_deadend(self, rng: random.Random | None = None) -> None:
+        if rng is None:
+            rng = random.Random()
         deadend = self.find_deadend()
         for cell in deadend:
             if sum(cell.walls.values()) == 3:
-                for dead_cell, direction in self.maze.get_not_open_neighbors(cell.row, cell.col):
-                    self.maze.remove_wall(cell, dead_cell, direction)
+                wall = self.maze.get_not_open_neighbors(cell.row, cell.col)
+                if wall:
+                    neighbor, direction = rng.choice(wall)
+                    self.maze.remove_wall(cell, neighbor, direction)
