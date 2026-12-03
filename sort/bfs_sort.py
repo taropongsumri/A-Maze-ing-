@@ -2,17 +2,22 @@ from collections import deque
 
 from mazegen.maze import Maze
 
-_LETTERS: dict[str, str] = {
-    "top": "N",
-    "right": "E",
-    "bottom": "S",
-    "left": "W",
-}
 
-_Parent = dict[tuple[int, int], tuple[tuple[int, int], str] | None]
+class BFSData:
+    LETTERS: dict[str, str] = {
+        "top": "N",
+        "right": "E",
+        "bottom": "S",
+        "left": "W",
+    }
+
+    Parent = dict[tuple[int, int], tuple[tuple[int, int], str] | None]
 
 
-def _reconstruct(parent: _Parent, goal: tuple[int, int]) -> str:
+def reconstruct(
+    parent: BFSData.Parent,
+    goal: tuple[int, int],
+) -> str:
     moves: list[str] = []
     current = goal
     while True:
@@ -43,7 +48,7 @@ def solve(
 
     queue: deque[tuple[int, int]] = deque([start])
     visited: set[tuple[int, int]] = {start}
-    parent: _Parent = {start: None}
+    parent: BFSData.Parent = {start: None}
 
     while queue:
         row, col = queue.popleft()
@@ -52,9 +57,9 @@ def solve(
             if nxt in visited:
                 continue
             visited.add(nxt)
-            parent[nxt] = ((row, col), _LETTERS[wall])
+            parent[nxt] = ((row, col), BFSData.LETTERS[wall])
             if nxt == goal:
-                return _reconstruct(parent, goal)
+                return reconstruct(parent, goal)
             queue.append(nxt)
 
     return None

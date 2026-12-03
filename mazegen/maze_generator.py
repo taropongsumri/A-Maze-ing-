@@ -17,8 +17,8 @@ from .huntandkill import huntandkill
 from .maze import Maze
 
 
-class Pattern42():
-    PATTERN: list[tuple[int, int]] = [
+class MazeGenerator:
+    PATTERN_42: list[tuple[int, int]] = [
         (0, 0), (0, 4), (0, 5), (0, 6),
         (1, 0), (1, 6),
         (2, 0), (2, 1), (2, 2), (2, 4), (2, 5), (2, 6),
@@ -26,12 +26,8 @@ class Pattern42():
         (4, 2), (4, 4), (4, 5), (4, 6),
     ]
 
-
-class Algolist():
     ALGO_LIST: list[str] = ["huntandkill"]
 
-
-class MazeGenerator:
     def __init__(self, data: dict[str, typing.Any]) -> None:
         self.data = data
 
@@ -43,18 +39,18 @@ class MazeGenerator:
         start_c = (self.maze.width - 7) // 2
 
         pattern_coords = {
-            (col + start_c, row + start_r) for row, col in Pattern42.PATTERN
+            (col + start_c, row + start_r) for row, col in self.PATTERN_42
         }
 
         entry = tuple(self.data["entry"]) if "entry" in self.data else None
         exit_pos = tuple(self.data["exit"]) if "exit" in self.data else None
         if entry in pattern_coords or exit_pos in pattern_coords:
             raise ValueError("Entry or exit cannot be inside the 42 pattern")
-        for row, col in Pattern42.PATTERN:
+        for row, col in self.PATTERN_42:
             self.maze.grid[row + start_r][col + start_c].is_it42 = True
 
     def generate(self, algo_name: str) -> Maze:
-        if algo_name not in Algolist.ALGO_LIST:
+        if algo_name not in self.ALGO_LIST:
             raise ValueError(f"Unknown algorithm: {algo_name}")
 
         self.maze = Maze(self.data)

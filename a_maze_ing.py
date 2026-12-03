@@ -23,10 +23,17 @@ def main() -> None:
         return
 
     generator = MazeGenerator({
-        "WIDTH": params["width"],
-        "HEIGHT": params["height"],
-    }, seed=params["seed"])
-    maze = generator.generate()
+        "width": params["width"],
+        "height": params["height"],
+        "entry": params["entry"],
+        "exit": params["exit"],
+        "perfect": params["perfect"],
+        "seed": params["seed"],
+    })
+    algorithm = params["algorithm"]
+    if algorithm == "recursive_backtracker":
+        algorithm = "huntandkill"
+    maze = generator.generate(algorithm)
 
     path = solve(maze, params["entry"], params["exit"])
     if path is None:
