@@ -6,7 +6,7 @@
 #  By: nsomjaip <nsomjaip@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 16:51:01 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/12/03 14:12:48 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/12/03 15:04:13 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -83,9 +83,7 @@ class MazeGenerator:
                     deadend_cell.append(cell)
         return deadend_cell
 
-    def bomb_deadend(self, rng: random.Random | None = None) -> None:
-        if rng is None:
-            rng = random.Random()
+    def bomb_deadend(self, rng: random.Random) -> None:
         deadend = self.find_deadend()
         for cell in deadend:
             if sum(cell.walls.values()) == 3:
