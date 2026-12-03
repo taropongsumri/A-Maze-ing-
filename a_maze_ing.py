@@ -1,5 +1,7 @@
 import sys
 
+from mazegen.maze_generator import MazeGenerator
+from sort.bfs_sort import solve
 from utils.config_parser import build_config, parse_lines
 
 
@@ -20,9 +22,18 @@ def main() -> None:
     if params is None:
         return
 
-    print(params)
-    # generator = MazeGenerator(**params)
-    # maze = generator.generate()
+    generator = MazeGenerator({
+        "WIDTH": params["width"],
+        "HEIGHT": params["height"],
+    }, seed=params["seed"])
+    maze = generator.generate()
+
+    path = solve(maze, params["entry"], params["exit"])
+    if path is None:
+        print("Error: no path from ENTRY to EXIT")
+        return
+
+    print(path)
 
 
 def openfile(path: str) -> str | None:
