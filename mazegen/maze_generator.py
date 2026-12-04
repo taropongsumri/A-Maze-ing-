@@ -6,7 +6,7 @@
 #  By: nsomjaip <nsomjaip@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 16:51:01 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/12/04 03:20:13 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/12/05 02:16:44 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -83,11 +83,46 @@ class MazeGenerator:
                     deadend_cell.append(cell)
         return deadend_cell
 
+    def is_open_3x3(self, r0: int, c0: int) -> bool:
+        #ไล่ทุกตัวที่เป็นไปได้ทั้งหมด โดย row[index + 3]
+        # col [index + 2]
+        for r in range(r0, r0 + 3):
+            for c in range(c0, c0 + 2):
+                if (self.maze.grid[r][c].walls["right"]
+                        or self.maze.grid[r][c + 1].walls["left"]):
+                    return False
+        for r in range(r0, r0 + 2):
+            for c in range(c0, c0 + 3):
+                if (self.maze.grid[r][c].walls["bottom"]
+                        or self.maze.grid[r + 1][c].walls["top"]):
+                    return False
+        return True
+
+    def has_open_3x3_around(self, row: int, col: int) -> bool:
+        # max เอาไว้กันสูงเกิน index[0] ส่วน min เอาไว้กันเกิน index[row]
+        # ที่max-2เพราะเราจะดู 2 ตัวบนจาก cell
+        # ที่min-3เพราะเราอยากได้[height-1]+2
+        # แล้วที่ต้องเติม + 1 เพราะมันเป็นrange
+        for r0 in range(max(0, row - 2), min(self.maze.height - 3, row) + 1):
+            for c0 in range(max(0, col - 2), min(self.maze.width - 3, col) + 1):
+                if self.is_open_3x3(r0, c0):
+                    return True
+        return False
+
     def bomb_deadend(self, rng: random.Random) -> None:
-        deadend = self.find_deadend()
+        deadend: list[Maze.Cell] = self.find_deadend()
         for cell in deadend:
+            # เพราะมีเคสที่ตอนแรกเป็นทางตันแต่มีตัวอื่นที่แก้แล้วเราเลยcheckอีกรอบ
             if sum(cell.walls.values()) == 3:
                 wall = self.maze.get_not_open_neighbors(cell.row, cell.col)
                 if wall:
-                    neighbor, direction = rng.choice(wall)
-                    self.maze.remove_wall(cell, neighbor, direction)
+                    rng.shuffle(wall)
+                    # shuf เพราะไม่อยากBias ให้เอาแต่ตัวด้านบนก่อน
+                    for neighbor, direction in wall:
+                        self.maze.remove_wall(cell, neighbor, direction)
+                        if self.has_open_3x3_around(cell.row, cell.col):
+                            # ถ้าลองตรวจสอบแล้วไม่ 3x3 รอบทิศ
+                            cell.walls[direction] = True
+                            neighbor.walls[Maze.OPPOSITE[direction]] = True
+                        else:
+                            break
