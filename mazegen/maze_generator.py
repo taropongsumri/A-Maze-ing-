@@ -6,7 +6,7 @@
 #  By: nsomjaip <nsomjaip@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 16:51:01 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/12/03 15:04:13 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/12/04 03:20:13 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -28,7 +28,7 @@ class Pattern42():
 
 
 class Algolist():
-    ALGO_LIST: list[str] = ["huntandkill"]
+    ALGO_LIST: list[str] = ["huntandkill", "kruskal"]
 
 
 class MazeGenerator:
