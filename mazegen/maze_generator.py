@@ -6,7 +6,7 @@
 #  By: nsomjaip <nsomjaip@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 16:51:01 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/12/05 02:16:44 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/12/05 22:29:31 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -84,13 +84,19 @@ class MazeGenerator:
         return deadend_cell
 
     def is_open_3x3(self, r0: int, c0: int) -> bool:
-        #ไล่ทุกตัวที่เป็นไปได้ทั้งหมด โดย row[index + 3]
-        # col [index + 2]
+        # เช็คกำแพงแนวตั้ง (right/left) ทั้ง 3 แถว
+        # แต่ละแถวมีรอยต่อ 2 จุด: right ของ col c0, c0+1
+        # และ left ของ col c0+1, c0+2 (ฝั่งตรงข้ามของกำแพงเดียวกัน)
+        # ถ้าเจอกำแพงคั่นกลางบล็อก ให้ return False
         for r in range(r0, r0 + 3):
             for c in range(c0, c0 + 2):
                 if (self.maze.grid[r][c].walls["right"]
                         or self.maze.grid[r][c + 1].walls["left"]):
                     return False
+        # เช็คกำแพงแนวนอน (bottom/top) ทั้ง 3 คอลัมน์
+        # แต่ละคอลัมน์มีรอยต่อ 2 จุด: bottom ของ row r0, r0+1
+        # และ top ของ row r0+1, r0+2 (ฝั่งตรงข้ามของกำแพงเดียวกัน)
+        # ถ้าเจอกำแพงคั่นกลางบล็อก ให้ return False
         for r in range(r0, r0 + 2):
             for c in range(c0, c0 + 3):
                 if (self.maze.grid[r][c].walls["bottom"]
@@ -99,10 +105,12 @@ class MazeGenerator:
         return True
 
     def has_open_3x3_around(self, row: int, col: int) -> bool:
-        # max เอาไว้กันสูงเกิน index[0] ส่วน min เอาไว้กันเกิน index[row]
-        # ที่max-2เพราะเราจะดู 2 ตัวบนจาก cell
-        # ที่min-3เพราะเราอยากได้[height-1]+2
-        # แล้วที่ต้องเติม + 1 เพราะมันเป็นrange
+        # หาบล็อก 3x3 ทุกแบบที่ครอบ cell (row, col) อยู่
+        # max(0, ...) กัน index ติดลบ (ขอบบน/ซ้าย)
+        # row - 2 เพราะบล็อกที่เริ่มเหนือ cell ได้สูงสุด 2 แถว
+        # min(..., row) เพราะ r0 ต้องไม่เกิน row ไม่งั้นบล็อกไม่คลุม cell
+        # min(height - 3, ...) เพราะ r0 + 2 ต้องไม่เกิน height - 1
+        # + 1 เพราะ range ไม่รวมปลาย (ต้องการให้ r0 = row ด้วย)
         for r0 in range(max(0, row - 2), min(self.maze.height - 3, row) + 1):
             for c0 in range(max(0, col - 2), min(self.maze.width - 3, col) + 1):
                 if self.is_open_3x3(r0, c0):
@@ -121,7 +129,7 @@ class MazeGenerator:
                     for neighbor, direction in wall:
                         self.maze.remove_wall(cell, neighbor, direction)
                         if self.has_open_3x3_around(cell.row, cell.col):
-                            # ถ้าลองตรวจสอบแล้วไม่ 3x3 รอบทิศ
+                            # ถ้าเปิดกำแพงแล้วเกิดห้อง 3x3 เปิดโล่ง ให้ใส่กำแพงคืน
                             cell.walls[direction] = True
                             neighbor.walls[Maze.OPPOSITE[direction]] = True
                         else:
