@@ -6,7 +6,7 @@
 #  By: nsomjaip <nsomjaip@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 16:51:01 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/12/05 22:29:31 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/12/06 21:29:44 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -54,28 +54,41 @@ class MazeGenerator:
             self.maze.grid[row + start_r][col + start_c].is_it42 = True
 
     def generate(self, algo_name: str) -> Maze:
+        # เราจะเช็คก่อนเลยว่ามีAlgo นี้ไหมถ้าไม่มีให้raise
         if algo_name not in Algolist.ALGO_LIST:
             raise ValueError(f"Unknown algorithm: {algo_name}")
 
+        # สร้าง Maze
         self.maze = Maze(self.data)
 
+        # ถ้า Size เริ่มต้นน้อยกว่าที่จะทำเลข 42 ให้ Raise
         if not self.check_size():
             raise ValueError("Size is small: Minimum = 9 * 7")
 
+        # สร้างเลข42 ในmaze
         self.place_42()
 
+        # รับ seed จากconfig ถ้าไม่มีจะได้ None และทับค่าด้วยการRandomเอง
         rng = random.Random(self.data.get("seed"))
         if rng is None:
             rng = random.Random()
 
+        # check Algo ว่าควรgenด้วยอะไร
         if algo_name == "huntandkill":
             huntandkill(self.maze, rng)
+
+        # ถ้าConfig เป็น perfect ก็คือเสร็จแล้วแต่ถ้าไม่ก็ระเบิดทางตัน
         if not self.maze.config.get("perfect", True):
             self.bomb_deadend(rng)
+
+        # Reset visit เพื่อให้ทางSolverไปใช้ต่อ
         self.maze.reset_visited()
+
         return self.maze
 
     def find_deadend(self) -> list[Maze.Cell]:
+        # เราจะทำการหาทางตันโดยหลักการแล้วทางตันจะเป็นทางที่มีwall3
+        # และห้ามไปยุ่งกับcell ที่เซตเป็นเลข42
         deadend_cell: list[Maze.Cell] = []
         for row in self.maze.grid:
             for cell in row:

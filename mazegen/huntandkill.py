@@ -6,7 +6,7 @@
 #  By: nsomjaip <nsomjaip@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/11/28 21:50:52 by nsomjaip        #+#    #+#               #
-#  Updated: 2026/12/02 17:08:35 by nsomjaip        ###   ########.fr        #
+#  Updated: 2026/12/06 21:45:07 by nsomjaip        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -44,12 +44,14 @@ def get_start_cell(maze: Maze) -> Maze.Cell | None:
     return None
 
 
-def huntandkill(maze: Maze, rng: random.Random | None = None) -> None:
-    if rng is None:
-        rng = random.Random()
+def huntandkill(maze: Maze, rng: random.Random) -> None:
 
+    # อันนี้เดี๋ยวลบออกถ้า config สำเร็จแล้ว
+    # เป็นการเอา Cell entry มาเป็นจุดเริ่มต้น
     cur: Maze.Cell | None = get_start_cell(maze)
     while cur is not None:
+        # หลักการจะคล้ายๆ bfs โดยจะลูปทำลายกำแพงไปเรื่อยๆจนทางตันก็จะ
+        # ไปหาcell ที่ใกล้ที่สุดจากจุดเริ่มต้นที่ยังไม่เคยไปแล้วลูปไปเรื่อยๆ
         while True:
             cur.visited = True
             unvisited_neighbors: list[tuple[Maze.Cell, str]] = [
